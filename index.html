@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leidy Katherine Camacho Guzmán - Talento Humano</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel para traducir JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Estilos personalizados para animaciones -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- Componentes de Iconos (Lucide React convertidos a SVG simple para HTML) ---
+        const Users = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        );
+        const TrendingUp = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        );
+        const Award = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        );
+        const Search = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        );
+        const FileText = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+        );
+        const Heart = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        );
+        const Phone = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        );
+        const Mail = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        );
+        const ChevronRight = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        );
+        const Menu = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        );
+        const X = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 18 18"/></svg>
+        );
+        const CheckCircle2 = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        );
+        const ArrowRight = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        );
+        const MessageCircle = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+        );
+        const User = (props) => (
+            <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        );
+
+        // --- Componente Principal ---
+        const LandingPage = () => {
+            const [isScrolled, setIsScrolled] = useState(false);
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setIsScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const services = [
+                {
+                    title: "Gerencia Estratégica",
+                    desc: "Planeación organizacional, diseño de presupuestos y KPIs para alinear el talento humano con los objetivos del negocio.",
+                    icon: <TrendingUp className="w-8 h-8 text-emerald-500" />
+                },
+                {
+                    title: "Calidad y Gestión (ISO)",
+                    desc: "Diagnóstico e implementación de sistemas de gestión, matrices de riesgo y tableros de mando gerencial.",
+                    icon: <Award className="w-8 h-8 text-blue-500" />
+                },
+                {
+                    title: "Atracción de Talento",
+                    desc: "Headhunting especializado, creación de perfiles, búsqueda estratégica y contratación efectiva.",
+                    icon: <Search className="w-8 h-8 text-purple-500" />
+                },
+                {
+                    title: "Compensación y Nómina",
+                    desc: "Asesoría salarial, revisión de nómina, seguridad social y verificación de cumplimiento legal.",
+                    icon: <FileText className="w-8 h-8 text-orange-500" />
+                },
+                {
+                    title: "Formación y Desarrollo",
+                    desc: "Coaching individual, planes de carrera, y evaluaciones de desempeño por competencias.",
+                    icon: <Users className="w-8 h-8 text-pink-500" />
+                },
+                {
+                    title: "Bienestar Laboral",
+                    desc: "Planes de bienestar, identificación de necesidades y ejecución presupuestal para la felicidad del equipo.",
+                    icon: <Heart className="w-8 h-8 text-red-500" />
+                }
+            ];
+
+            const scrollToSection = (id) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    setIsMenuOpen(false);
+                }
+            };
+
+            return (
+                <div className="min-h-screen font-sans text-slate-800">
+                    {/* Navigation */}
+                    <nav 
+                        className={`fixed w-full z-50 transition-all duration-300 ${
+                            isScrolled ? 'bg-white/90 backdrop-blur-md shadow-lg py-4' : 'bg-transparent py-6'
+                        }`}
+                    >
+                        <div className="container mx-auto px-6 flex justify-between items-center">
+                            <div className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-emerald-500">
+                                LKC Human Talent
+                            </div>
+                            
+                            {/* Desktop Menu */}
+                            <div className="hidden md:flex space-x-8 items-center">
+                                <button onClick={() => scrollToSection('about')} className="hover:text-blue-600 font-medium transition-colors">Nosotros</button>
+                                <button onClick={() => scrollToSection('services')} className="hover:text-blue-600 font-medium transition-colors">Servicios</button>
+                                <button 
+                                    onClick={() => scrollToSection('contact')}
+                                    className="px-6 py-2 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all transform hover:scale-105 shadow-md hover:shadow-blue-500/30"
+                                >
+                                    Contactar
+                                </button>
+                            </div>
+
+                            {/* Mobile Menu Button */}
+                            <button className="md:hidden text-slate-700" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                                {isMenuOpen ? <X /> : <Menu />}
+                            </button>
+                        </div>
+
+                        {/* Mobile Menu Dropdown */}
+                        {isMenuOpen && (
+                            <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-xl py-4 flex flex-col items-center space-y-4 animate-fadeIn">
+                                <button onClick={() => scrollToSection('about')} className="text-lg font-medium">Nosotros</button>
+                                <button onClick={() => scrollToSection('services')} className="text-lg font-medium">Servicios</button>
+                                <button onClick={() => scrollToSection('contact')} className="text-lg font-medium text-blue-600">Contactar</button>
+                            </div>
+                        )}
+                    </nav>
+
+                    {/* Hero Section */}
+                    <header className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+                        {/* Abstract Background Shapes */}
+                        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+                        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl"></div>
+
+                        <div className="container mx-auto px-6 relative z-10">
+                            <div className="flex flex-col items-center text-center max-w-5xl mx-auto">
+                                
+                                {/* Oval Photo Container */}
+                                <div className="mb-8 relative group">
+                                    <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-emerald-400 rounded-[50%] blur opacity-25 group-hover:opacity-40 transition-opacity duration-500"></div>
+                                    <div className="relative w-48 h-64 md:w-60 md:h-80 bg-white rounded-[50%] border-4 border-white shadow-2xl flex items-center justify-center overflow-hidden">
+                                        <img 
+                                            src="images/image1.png" 
+                                            alt="Leidy Katherine Camacho Guzmán" 
+                                            className="w-full h-full object-cover"
+                                            onError={(e) => {
+                                                e.target.onerror = null; 
+                                                e.target.style.display = 'none';
+                                                e.target.parentNode.innerHTML = '<div class="flex flex-col items-center justify-center h-full text-slate-400"><span class="text-xs">Foto no encontrada</span></div>';
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+
+                                {/* Name as Main Title */}
+                                <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 text-slate-900 leading-tight">
+                                    Leidy Katherine Camacho Guzmán
+                                </h1>
+
+                                {/* Subtitle / Value Proposition */}
+                                <h2 className="text-xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600 mb-8 max-w-3xl">
+                                    Transformamos el Talento Humano en el Motor de tu Empresa
+                                </h2>
+                                
+                                <p className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                                    Enfoca tus esfuerzos en el core de tu negocio. Nosotros nos encargamos de construir equipos de alto rendimiento y gestionar tu cultura organizacional.
+                                </p>
+
+                                <div className="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
+                                    <button 
+                                        onClick={() => scrollToSection('contact')}
+                                        className="px-8 py-4 rounded-xl bg-blue-600 text-white font-bold text-lg hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/30 flex items-center justify-center gap-2 group"
+                                    >
+                                        Agendar Diagnóstico
+                                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                    </button>
+                                    <button 
+                                        onClick={() => scrollToSection('services')}
+                                        className="px-8 py-4 rounded-xl bg-white text-slate-700 font-bold text-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50 transition-all flex items-center justify-center"
+                                    >
+                                        Ver Portafolio
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Stats / Trust Banner */}
+                    <div className="bg-slate-900 text-white py-12">
+                        <div className="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                            <div className="p-4">
+                                <div className="text-4xl font-bold text-emerald-400 mb-2">+17</div>
+                                <div className="text-slate-400 text-sm uppercase tracking-wider">Años de Experiencia</div>
+                            </div>
+                            <div className="p-4">
+                                <div className="text-4xl font-bold text-blue-400 mb-2">100%</div>
+                                <div className="text-slate-400 text-sm uppercase tracking-wider">Cumplimiento Legal</div>
+                            </div>
+                            <div className="p-4">
+                                <div className="text-4xl font-bold text-purple-400 mb-2">ISO</div>
+                                <div className="text-slate-400 text-sm uppercase tracking-wider">Normas & Calidad</div>
+                            </div>
+                            <div className="p-4">
+                                <div className="text-4xl font-bold text-orange-400 mb-2">360°</div>
+                                <div className="text-slate-400 text-sm uppercase tracking-wider">Gestión Integral</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* About Section */}
+                    <section id="about" className="py-24 bg-white">
+                        <div className="container mx-auto px-6">
+                            <div className="flex flex-col lg:flex-row items-center gap-16">
+                                <div className="lg:w-1/2 relative">
+                                    <div className="absolute inset-0 bg-gradient-to-tr from-blue-600 to-emerald-500 rounded-2xl transform rotate-3 scale-105 opacity-20"></div>
+                                    <div className="relative bg-slate-100 rounded-2xl p-8 md:p-12 overflow-hidden">
+                                        <div className="w-24 h-24 rounded-full bg-white border-2 border-blue-100 mb-6 flex items-center justify-center overflow-hidden shadow-sm mx-auto lg:mx-0">
+                                            <img 
+                                                src="Gemini_Generated_Image_3uo4f83uo4f83uo4.jpg" 
+                                                alt="Leidy Camacho" 
+                                                className="w-full h-full object-cover"
+                                                onError={(e) => e.target.style.display = 'none'}
+                                            />
+                                        </div>
+                                        <blockquote className="text-xl italic text-slate-700 mb-6">
+                                            "Mi misión es brindar asesoría y acompañamiento para que las compañías puedan crecer sin preocuparse por la operatividad del área de talento humano."
+                                        </blockquote>
+                                        <div className="font-bold text-slate-900">Leidy Katherine Camacho Guzmán</div>
+                                        <div className="text-sm text-slate-500">Magister en Administración & Especialista en RRHH</div>
+                                    </div>
+                                </div>
+                                <div className="lg:w-1/2">
+                                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+                                        Experiencia que genera <span className="text-blue-600">confianza</span>
+                                    </h2>
+                                    <p className="text-lg text-slate-600 mb-6 leading-relaxed">
+                                        Con una sólida formación como Magister en Administración de las Organizaciones y Especialista en Gerencia de Talento Humano, ofrezco una visión estratégica y operativa única.
+                                    </p>
+                                    <div className="space-y-4">
+                                        {[
+                                            "Liderazgo en procesos de selección y contratación.",
+                                            "Implementación de Sistemas de Seguridad y Salud (SST).",
+                                            "Gestión del cambio y cultura organizacional.",
+                                            "Levantamiento de procesos normas ISO, BASC y OEA."
+                                        ].map((item, index) => (
+                                            <div key={index} className="flex items-start gap-3">
+                                                <CheckCircle2 className="w-6 h-6 text-emerald-500 flex-shrink-0 mt-0.5" />
+                                                <span className="text-slate-700">{item}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Services Section */}
+                    <section id="services" className="py-24 bg-slate-50 relative">
+                        <div className="container mx-auto px-6">
+                            <div className="text-center mb-16">
+                                <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Soluciones Integrales</h2>
+                                <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+                                    Un portafolio diseñado para cubrir cada etapa del ciclo de vida del colaborador.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {services.map((service, index) => (
+                                    <div 
+                                        key={index} 
+                                        className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 hover:border-blue-100"
+                                    >
+                                        <div className="mb-6 bg-slate-50 w-16 h-16 rounded-xl flex items-center justify-center group-hover:bg-blue-50 transition-colors">
+                                            {service.icon}
+                                        </div>
+                                        <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">
+                                            {service.title}
+                                        </h3>
+                                        <p className="text-slate-600 mb-6 leading-relaxed">
+                                            {service.desc}
+                                        </p>
+                                        <a href="#contact" className="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700">
+                                            Saber más <ChevronRight className="w-4 h-4 ml-1" />
+                                        </a>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA / Contact Section */}
+                    <section id="contact" className="py-24 bg-white">
+                        <div className="container mx-auto px-6">
+                            <div className="bg-gradient-to-br from-blue-900 to-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                                <div className="grid md:grid-cols-2">
+                                    <div className="p-12 flex flex-col justify-center">
+                                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                                            ¿Listo para potenciar tu equipo?
+                                        </h2>
+                                        <p className="text-blue-100 mb-8 text-lg">
+                                            Hablemos sobre cómo podemos optimizar tus procesos de Talento Humano. Estamos listos para responder tus dudas.
+                                        </p>
+                                        
+                                        <div className="space-y-6">
+                                            <div className="flex items-center gap-4 text-white">
+                                                <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                                                    <Phone className="w-6 h-6" />
+                                                </div>
+                                                <div>
+                                                    <div className="text-sm text-blue-200">Llamada Directa</div>
+                                                    <div className="font-semibold text-lg">305 743 8402</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="flex items-center gap-4 text-white">
+                                                <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                                                    <Phone className="w-6 h-6" />
+                                                </div>
+                                                <div>
+                                                    <div className="text-sm text-blue-200">Línea Alterna</div>
+                                                    <div className="font-semibold text-lg">305 742 1582</div>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-center gap-4 text-white">
+                                                <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                                                    <Mail className="w-6 h-6" />
+                                                </div>
+                                                <div>
+                                                    <div className="text-sm text-blue-200">Correo Electrónico</div>
+                                                    <div className="font-semibold text-lg">kcgestionhumana@gmail.com</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* WhatsApp / Contact Action Area */}
+                                    <div className="bg-slate-50 p-12 flex flex-col items-center justify-center text-center">
+                                        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                                            <MessageCircle className="w-10 h-10 text-green-600" />
+                                        </div>
+                                        <h3 className="text-2xl font-bold text-slate-900 mb-2">Chatea con nosotros</h3>
+                                        <p className="text-slate-600 mb-8 max-w-sm">
+                                            La forma más rápida de agendar tu diagnóstico. Recibe respuesta inmediata a través de WhatsApp.
+                                        </p>
+                                        
+                                        <a 
+                                            href="https://wa.me/573057438402" 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            className="w-full sm:w-auto px-8 py-4 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#20bd5a] transition-all shadow-lg hover:shadow-green-500/30 transform hover:-translate-y-1 flex items-center justify-center gap-3 text-lg"
+                                        >
+                                            <MessageCircle className="w-6 h-6" />
+                                            Iniciar Chat por WhatsApp
+                                        </a>
+                                        
+                                        <p className="mt-6 text-sm text-slate-400">
+                                            Horario de atención: Lunes a Viernes 8am - 6pm
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+                        <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                            <div className="text-2xl font-bold text-white">
+                                LKC <span className="text-blue-500">Talento Humano</span>
+                            </div>
+                            <div className="text-sm">
+                                © {new Date().getFullYear()} Leidy Katherine Camacho Guzmán. Todos los derechos reservados.
+                            </div>
+                            <div className="flex gap-6">
+                                <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+                                <a href="#" className="hover:text-white transition-colors">Instagram</a>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<LandingPage />);
+    </script>
+</body>
+</html>
